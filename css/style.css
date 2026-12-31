@@ -1,7 +1,7 @@
 :root {
   --paper: #fffafb;
-  --ink: #351b1d;
-  --accent: #e63e35;
+  --ink: #3a1212;
+  --accent: #ff2625;
   --hover: #aa211d;
   --title: "Josefin Sans", sans-serif;
   --max: 1170px;
@@ -25,15 +25,15 @@ a:hover, summary:hover { color: var(--hover); }
 :focus-visible { outline: 3px solid #6543b0; outline-offset: 4px; }
 p, h1, h2, h3, figure, blockquote { margin: 0; }
 h1, h2, h3, .label, cite { font-family: var(--title); }
-h1 { font-size: clamp(42px, 5vw, 80px); line-height: 1.12; }
-h2 { font-size: clamp(31px, 3vw, 48px); line-height: 1.18; }
+h1 { font-size: clamp(42px, 5vw, 80px); line-height: 1.1; }
+h2 { font-size: clamp(31px, 2.75vw, 44px); line-height: 1.295; }
 h1, h2 { margin-bottom: .52em; }
-p { color: #584e4e; }
+p { color: #504747; }
 .label {
-  color: #ce372d;
+  color: var(--accent);
   font-size: clamp(20px, 1.65vw, 26px);
   font-weight: 600;
-  margin-bottom: .85em;
+  margin-bottom: 1.08em;
 }
 button, summary { cursor: pointer; border: none; }
 summary { list-style: none; }
@@ -43,7 +43,7 @@ summary::-webkit-details-marker { display: none; }
   justify-content: center;
   align-items: center;
   width: clamp(138px, 12.5vw, 200px);
-  min-height: 2.7em;
+  min-height: 2.64em;
   padding: 8px;
   border-radius: 50px;
   color: white;
@@ -62,41 +62,50 @@ header {
   position: relative;
   z-index: 2;
   height: 0;
-  top: clamp(44px, 5vw, 80px);
-  gap: min(7vw, 115px);
+  top: clamp(44px, 3.5vw, 56px);
+  gap: min(7.7vw, 123px);
   pointer-events: none;
 }
+header nav { margin-top: 32px; }
 header a { pointer-events: auto; }
-header nav { gap: min(4vw, 64px); }
+header nav { gap: min(4vw, 64px); font-size: clamp(17px, 1.5vw, 24px); }
 header nav a:first-child, header a:hover { text-decoration: underline var(--accent); text-underline-offset: 6px; }
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: 52.65% 47.35%;
+  grid-template-columns: 52.625% 47.375%;
   align-items: center;
 }
 .hero::before {
   content: "Exercise";
   position: absolute;
-  bottom: -6%;
+  bottom: -9%;
   left: 12%;
-  font: 700 min(12vw, 190px) var(--title);
+  font: 600 min(12.5vw, 200px) var(--title);
   color: #fdf0f0;
   z-index: -1;
 }
-.intro { margin-left: max(11.4%, calc(100% - 627px)); padding: 105px 12% 28px 0; }
+.intro { margin-left: max(11.4%, calc(100% - 627px)); padding: min(10vw, 160px) 12% 70px 0; }
 .intro .label::before { content: "— "; }
-.intro p { max-width: 22em; }
+.intro p { max-width: 470px; }
 .actions { gap: 5%; margin-top: 11%; }
 .cover { position: relative; }
-.cover > img { width: 100%; }
-.menu { position: absolute; top: 3%; right: 28%; z-index: 3; }
+.hero-photo { aspect-ratio: 758 / 1007; overflow: hidden; border-bottom-left-radius: 14.12% 10.63%; }
+.hero-photo img { width: 118.78%; max-width: none; transform: translate(-14.69%, -6.2%); }
+.cover::after, .photo::after {
+  content: "";
+  position: absolute;
+  width: 20.85%;
+  aspect-ratio: 118 / 134;
+  background: url(../images/dots.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+.cover::after { width: 15.57%; right: 3.17%; bottom: -5.86%; }
+.menu { position: absolute; top: 3.38%; right: 28.36%; z-index: 3; }
 .menu summary {
-  background: white;
-  color: var(--accent);
-  text-align: center;
-  font: bold clamp(21px, 2vw, 32px)/1.5 sans-serif;
-  width: 1.5em;
+  background: white url(../images/menu.svg) center / 74% no-repeat;
+  width: clamp(38px, 2.875vw, 46px);
+  aspect-ratio: 1;
   box-shadow: 0 4px 14px #712e151a;
 }
 .menu nav { position: absolute; right: 0; width: 195px; background: white; padding: 16px; box-shadow: var(--shadow); }
@@ -106,13 +115,22 @@ nav a { display: block; }
   top: 54%;
   left: .7%;
   transform: translate(-50%, -50%);
-  width: 17.5%;
+  width: 16.89%;
   aspect-ratio: 1;
   border-radius: 50%;
   color: var(--accent);
   background: white;
   font: min(3vw, 46px) Arial;
   box-shadow: 0 9px 32px #6e251514;
+}
+.play::before {
+  content: "";
+  display: block;
+  margin-left: 38%;
+  width: 32%;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .play:hover { color: var(--hover); }
 #gallery { border: 0; padding: 0; width: min(82vw, 61vh, 570px); }
@@ -124,56 +142,84 @@ nav a { display: block; }
 
 /* Programmes */
 .center { text-align: center; }
-.cards, .trainers, .links { display: grid; gap: 2vw; }
+.cards, .trainers, .links { display: grid; gap: min(2vw, 30px); }
 .cards { grid-template-columns: repeat(4, 1fr); align-items: start; margin-top: 5%; }
 .cards details {
   background: white;
-  padding: 18% 8% 10%;
+  padding: 22% 8% 19%;
   border: 1px solid #f7eeee;
   border-radius: 0 0 0 35px;
   transition: box-shadow .2s;
 }
 .cards details:hover, .cards details[open] { box-shadow: var(--shadow); }
 .cards summary, strong { font-size: 1.1em; font-weight: 700; line-height: 1.24; }
-.cards i {
-  display: block;
-  width: 84px;
-  height: 90px;
-  margin: 0 auto 24px;
-  background: url(../images/services.jpg) -24px center / 936px auto no-repeat;
+.cards img { margin: 0 auto 42px; }
+.cards summary::after {
+  content: "Learn more";
+  display: none;
+  color: var(--accent);
+  margin-top: 24px;
+  font-size: .92em;
+  font-weight: 400;
 }
-.cards details:nth-child(2) i { background-position-x: -291px; }
-.cards details:nth-child(3) i { background-position-x: -561px; }
-.cards details:nth-child(4) i { background-position-x: -831px; }
-.cards summary::after { content: "+"; display: block; color: var(--accent); margin-top: 12px; }
-.cards details[open] summary::after { content: "−"; }
+.cards details:is(:hover, :focus-within, [open]) summary::after,
+.cards:not(:has(details:is(:hover, :focus-within, [open]))) details:nth-child(3) summary::after { display: block; }
+.cards details[open] summary::after { content: "Show less"; }
+.cards:not(:has(details:is(:hover, :focus-within, [open]))) details:nth-child(3) { box-shadow: var(--shadow); }
+.arrows { display: block; width: 52px; height: 32px; margin: -16px 0 0 auto; background: url(../images/arrows.svg) center / contain no-repeat; }
 .cards a { color: var(--hover); }
 .cards p { font-size: .9em; margin-block: 10px; }
 
 /* Alternating layouts and trainer portraits */
 .split { display: flex; align-items: center; gap: 8%; }
-.split > img { width: 48.5%; }
-.split > div { flex: 1; }
+.photo { position: relative; width: 48.38%; aspect-ratio: 566 / 667; }
+.photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+#benefits img { object-position: center 3.5%; border-bottom-right-radius: 17.67% 15%; }
+#benefits .photo::after { top: -6.45%; left: -7.6%; }
+#activity img { transform: scaleX(-1); border-top-right-radius: 17.67% 15%; }
+#activity .photo::after { bottom: -6.45%; right: -7.6%; }
+.split > div:last-child { flex: 1; min-width: 0; }
 .split details { margin-top: 9%; }
 .split details p { margin-top: 20px; }
 .reverse { flex-direction: row-reverse; }
 .trainers { grid-template-columns: repeat(3, 1fr); align-items: end; margin: 5% auto 0; max-width: 970px; gap: 8%; }
-.trainers img { width: 100%; margin-bottom: 13%; }
+.portrait { overflow: hidden; aspect-ratio: 269 / 380; mask: url(../images/portrait.svg) center / 100% 100%; margin-bottom: 13%; }
+.portrait img { width: 129%; max-width: none; transform: translate(-17.44%, -.42%); }
+figure:nth-child(2) .portrait { mask: none; aspect-ratio: 266 / 315; border-radius: 7.5% 7.5% 0 0; }
+figure:nth-child(2) img { width: 122.93%; transform: translate(-8.52%, -8.06%); }
+figure:last-child .portrait { transform: scaleX(-1); }
+figure:last-child img { width: 114.39%; transform: translate(-1.4%, -14.28%); }
+figcaption { font-size: .91em; }
+figcaption strong { font-size: 1.2em; }
 strong { display: block; margin-bottom: 6px; }
 #reviews { gap: 8%; align-items: flex-start; }
-#reviews > img { width: 40%; }
+#reviews .photo { width: 42.735%; aspect-ratio: 500 / 719; }
+#reviews img { border-top-left-radius: 20% 13.9%; }
+#reviews .photo::after { display: none; }
 blockquote {
   background: white;
-  margin: 10% 6% 0 -19%;
+  position: relative;
+  margin: 10% 6% 0 -27%;
   padding: 10%;
   border-radius: 0 20% 0 0;
   box-shadow: var(--shadow);
 }
-blockquote p { font-style: italic; margin-bottom: 9%; }
+blockquote::after {
+  content: "";
+  position: absolute;
+  width: 25.5%;
+  aspect-ratio: 159 / 181;
+  right: -7%;
+  bottom: -11%;
+  z-index: -1;
+  background: url(../images/review-dots.svg) center / contain no-repeat;
+}
+blockquote .arrows { margin-top: -30px; }
+blockquote p { font-family: var(--title); font-style: italic; margin-bottom: 9%; }
 cite { font-style: normal; font-size: .9em; }
 
 /* Newsletter and footer */
-#newsletter > p { max-width: 560px; margin-inline: auto; }
+#newsletter > p { max-width: 633px; margin-inline: auto; }
 form {
   display: flex;
   max-width: 635px;
@@ -185,22 +231,50 @@ form {
 }
 input { flex: 1; min-width: 0; border: 0; font-size: .9em; }
 #demo:not(:target) { display: none; }
-footer { margin-top: var(--gap); padding: 65px 0 30px; background: #fdf3f3; }
+footer { margin-top: var(--gap); padding: 65px 0 30px; background: #fff3f4; }
 .links { grid-template-columns: 2fr repeat(3, 1fr); }
 .links p { max-width: 15em; }
 .brand { gap: 12px; font-weight: bold; font-style: italic; font-size: 1.35em; margin-bottom: 22px; }
 .brand img { mix-blend-mode: multiply; }
 h3 { margin-bottom: 1em; }
-.links nav a { margin-bottom: .5em; }
+.links nav :is(a, span) { display: block; margin-bottom: .5em; }
 small { display: block; text-align: center; margin-top: 40px; font-size: 14px; }
 
+.socials { margin-top: 24px; }
+main { background: url(../images/decor.svg) center top / 100% 100% no-repeat; }
+@media (min-width: 961px) {
+  .links { grid-template-columns: 33% auto auto auto; justify-content: space-between; }
+  .links nav { padding-top: 18px; }
+  #training, #newsletter { margin-top: min(14.35vw, 230px); }
+  .cards { margin-top: min(3.56vw, 57px); }
+  #benefits, #activity { margin-top: min(13.2vw, 211px); }
+  #team { margin-top: min(11.875vw, 190px); }
+  #reviews { margin-top: min(12vw, 192px); }
+  .split { gap: 8.7%; }
+  .trainers { margin-top: min(1.5vw, 24px); }
+  footer { margin-top: min(17vw, 272px); }
+  form .btn { width: 170px; }
+
+}
+@media (min-width: 1350px) {
+  .intro { align-self: start; padding-top: min(18.94vw, 303px); padding-right: 5%; }
+  .intro .label { margin-bottom: min(2.45vw, 39px); }
+  h1 { margin-bottom: min(1.44vw, 23px); }
+  .actions { margin-top: min(4.35vw, 70px); gap: 29px; }
+  .split h2 { margin-bottom: 22px; }
+
+  #reviews { gap: 8.55%; }
+  blockquote { padding: 14% 10.7% 10%; margin: 60px 8% 0 -27%; border-radius: 0 100px 0 0; }
+}
 /* Tablets */
 @media (max-width: 960px) {
   header { gap: 4vw; }
   header nav { gap: 3vw; }
   .cards, .links { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .cards details { padding: 26px 12px; }
-  .intro { padding-right: 10%; }
+  .intro { padding: 100px 6% 35px 0; }
+  .cards summary::after { display: block; }
+  .arrows { margin-top: 8px; }
   .actions { gap: 10px; }
   .split { gap: 5%; }
   blockquote { padding: 7%; margin-right: 0; }
@@ -219,17 +293,24 @@ small { display: block; text-align: center; margin-top: 40px; font-size: 14px; }
   .actions a { width: min(47%, 165px); }
   .cover { width: 88%; margin-left: auto; max-width: 440px; }
   .play { font-size: 22px; }
-  .menu summary { font-size: 20px; }
+  header nav { margin-top: 0; }
+  main { background: none; }
+  #activity .photo::after { right: -5%; }
+  #benefits .photo::after { left: -5%; }
+  blockquote::after { right: -5%; }
+  .arrows { margin-top: 8px; }
+  blockquote .arrows { margin-top: -28px; }
+  .cards img { margin-bottom: 20px; }
   .hero::before { display: none; }
   .split { flex-direction: column; gap: 30px; }
-  .split > img, #reviews > img { width: 100%; max-width: 400px; margin: auto; }
+  .split .photo, #reviews .photo { width: 100%; max-width: 400px; margin: auto; }
   .split details { margin-top: 24px; }
   blockquote { margin: 25px 0 0; }
   .cards { gap: 12px; }
   .cards summary { font-size: 17px; }
   .trainers { display: flex; flex-direction: column; align-items: center; gap: 34px; }
   figure { width: min(70%, 250px); }
-  .trainers img { margin-bottom: 16px; }
+  .portrait { margin-bottom: 16px; }
   .links { gap: 32px 12px; }
   .links > div { grid-column: 1 / -1; }
   .links p { max-width: 100%; }
